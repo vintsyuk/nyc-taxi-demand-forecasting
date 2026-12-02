@@ -156,21 +156,26 @@ The current scenario uses these assumptions:
 
 The calculations are:
 
-\[
+### Actual taxis required
+
+$$
 \text{Actual taxis required}
 =
 \left\lceil
 \frac{\text{Actual pickups}}{8}
 \right\rceil
-\]
+$$
 
-\[
+### Forecast taxis to dispatch
+
+$$
 \text{Forecast taxis to dispatch}
 =
 \left\lceil
-\frac{\text{Predicted pickups}}{8}\times 1.05
+\frac{\text{Predicted pickups}}{8}
+\times 1.05
 \right\rceil
-\]
+$$
 
 The notebook compares the estimated fleet requirement based on actual demand with the forecast-based dispatch estimate for a selected date and hour. The maps use a shared colour scale to make the two views easier to compare.
 
