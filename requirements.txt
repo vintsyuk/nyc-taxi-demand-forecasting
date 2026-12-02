@@ -1,0 +1,21 @@
+# Data processing
+duckdb
+numpy
+pandas
+pyarrow
+
+# Statistical modelling and machine learning
+scikit-learn
+statsmodels
+xgboost
+
+# Geospatial analysis
+geopandas
+shapely
+
+# Visualisation
+matplotlib
+
+# Notebook environment
+jupyter
+ipykernel
