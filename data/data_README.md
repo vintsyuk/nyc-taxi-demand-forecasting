@@ -31,9 +31,7 @@ data/
 │       ├── taxi_zones.dbf
 │       ├── taxi_zones.prj
 │       └── taxi_zones.cpg
-│
-└── processed/
-    └── # Optional intermediate datasets created during analysis
+
 ```
 
 Keep all shapefile components (`.shp`, `.shx`, `.dbf`, `.prj`, and `.cpg`) together. The `.shp` file alone is not sufficient.
