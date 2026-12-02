@@ -158,24 +158,13 @@ The calculations are:
 
 ### Actual taxis required
 
-$$
-\text{Actual taxis required}
-=
-\left\lceil
-\frac{\text{Actual pickups}}{8}
-\right\rceil
-$$
+`ceil(Actual pickups / 8)`
 
 ### Forecast taxis to dispatch
 
-$$
-\text{Forecast taxis to dispatch}
-=
-\left\lceil
-\frac{\text{Predicted pickups}}{8}
-\times 1.05
-\right\rceil
-$$
+`ceil((Predicted pickups / 8) × 1.05)`
+
+The `ceil()` function rounds the result up to the next whole vehicle. The 1.05 multiplier adds a 5% reserve to the forecast fleet estimate.
 
 The notebook compares the estimated fleet requirement based on actual demand with the forecast-based dispatch estimate for a selected date and hour. The maps use a shared colour scale to make the two views easier to compare.
 
