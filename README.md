@@ -201,6 +201,9 @@ Taxi-zone boundaries are joined to pickup counts using `LocationID`. The project
 These maps complement the time-series models: they show where demand is concentrated, while the forecasting models estimate how much demand may occur over time.
 
 The airport zone EWR is outside the five-borough study geography and is excluded from five-borough borough-level maps and models.
+pickup_demand_by_taxi_zone.png
+
+![Pickup Demand by Taxi Zone](outputs/pickup_demand_by_taxi_zone.png)
 
 ## 8. Key findings
 
