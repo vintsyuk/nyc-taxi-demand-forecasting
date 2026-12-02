@@ -104,6 +104,8 @@ This represents a periodically updated operational forecast. It is not one unint
 
 The SARIMAX benchmark, by contrast, was evaluated as a continuous forecast from a fixed origin over the test horizon. Because the update protocols differ, the model results should be interpreted as a comparison of the implemented forecasting approaches, not as a perfectly controlled comparison in which only the algorithm changes.
 
+![Comparison chart](outputs/pred_comparison_chart.png)
+
 For the citywide XGBoost evaluation, the common weather-supported test sample contains 721 hourly observations. The recorded results are:
 
 | Metric | XGBoost |
