@@ -76,9 +76,19 @@ Hours without recorded pickups are represented as zero in the constructed hourly
 
 ### SARIMAX benchmark
 
-A seasonal ARIMA model with exogenous structure (SARIMAX) is used as a statistical time-series benchmark. Its seasonal component captures the recurring 24-hour pattern in hourly taxi demand.
+A Seasonal Autoregressive Integrated Moving Average model with exogenous structure (SARIMAX) is used as the statistical time-series benchmark. It provides a conventional approach to forecasting hourly taxi demand by modelling temporal dependencies and recurring seasonal patterns.
 
-The benchmark provides a conventional statistical reference point before the project develops the feature-based machine-learning approach.
+The selected specification is:
+
+`SARIMAX(2, 0, 1)(1, 1, 1, 24)`
+
+The model incorporates:
+- Autoregressive terms to capture relationships with previous observations.
+- A moving-average component to account for past forecast errors.
+- Seasonal terms with a 24-hour period to represent daily demand patterns.
+- Seasonal differencing to help account for recurring hourly patterns.
+
+SARIMAX provides a statistical reference point against which the feature-based machine-learning approach can be assessed.
 
 ### XGBoost
 
@@ -92,7 +102,7 @@ Demand-derived predictors include:
 - Calendar features such as hour, month, weekend status, and weekday indicators.
 - Weather variables.
 
-Demand-based features are constructed using past observations only (including a one-period shift before rolling calculations) to reduce the risk of target leakage.
+Demand-based features are constructed using past observations only, including a one-period shift before rolling calculations, to reduce the risk of target leakage.
 
 The selected citywide XGBoost configuration uses 900 estimators, a learning rate of 0.05, maximum tree depth of 7, minimum child weight of 3, and row/column subsampling of 0.8. The model is fitted using a chronological split rather than a random train/test split.
 
@@ -104,17 +114,24 @@ This represents a periodically updated operational forecast. It is not one unint
 
 The SARIMAX benchmark, by contrast, was evaluated as a continuous forecast from a fixed origin over the test horizon. Because the update protocols differ, the model results should be interpreted as a comparison of the implemented forecasting approaches, not as a perfectly controlled comparison in which only the algorithm changes.
 
-![Comparison chart](outputs/pred_comparison_chart.png)
+### Citywide model performance
 
-For the citywide XGBoost evaluation, the common weather-supported test sample contains 721 hourly observations. The recorded results are:
+[Comparison chart](outputs/pred_comparison_chart.png)
 
-| Metric | XGBoost |
-|---|---:|
-| MAE | 538.74 pickups/hour |
-| RMSE | 762.13 pickups/hour |
-| R² | 0.9465 |
+The recorded results are:
 
-These figures describe the specific held-out period and forecasting protocol used in this experiment; they should not be interpreted as a guarantee of future performance.
+| Metric | SARIMAX | XGBoost |
+|---|---:|---:|
+| Test observations | 725 | 721 |
+| MAE (pickups/hour) | 1,251.66 | 538.74 |
+| RMSE (pickups/hour) | 1,631.66 | 762.13 |
+| R² | ~0.755 | 0.9465 |
+
+**Evaluation note:** The SARIMAX figures are from its 725-hour test evaluation, while XGBoost was evaluated on the 721-hour weather-supported test sample. The samples are therefore not perfectly identical. In addition, the forecasting update protocols differ, so this comparison should be interpreted with these limitations in mind.
+
+The results show that XGBoost achieved substantially lower prediction errors in the implemented experiment. Its ability to incorporate lagged demand, calendar information and weather variables provides a more flexible representation of the demand patterns observed in the dataset.
+
+These figures describe the specific held-out period and forecasting protocols used in this experiment; they should not be interpreted as a guarantee of future performance.
 
 ## 5. Borough-level modelling
 
