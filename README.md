@@ -116,7 +116,7 @@ The SARIMAX benchmark, by contrast, was evaluated as a continuous forecast from 
 
 ### Citywide model performance
 
-[Comparison chart](outputs/pred_comparison_chart.png)
+![Comparison chart](outputs/pred_comparison_chart.png)
 
 The recorded results are:
 
