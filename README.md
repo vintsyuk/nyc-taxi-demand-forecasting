@@ -86,9 +86,9 @@ The model incorporates:
 - Autoregressive terms to capture relationships with previous observations.
 - A moving-average component to account for past forecast errors.
 - Seasonal terms with a 24-hour period to represent daily demand patterns.
-- Seasonal differencing to help account for recurring hourly patterns.
+- Seasonal differencing to account for recurring hourly patterns.
 
-SARIMAX provides a statistical reference point against which the feature-based machine-learning approach can be assessed.
+SARIMAX provides a statistical reference point for assessing the feature-based machine-learning approach.
 
 ### XGBoost
 
@@ -112,24 +112,29 @@ The final XGBoost evaluation uses a **six-hour rolling-origin recursive procedur
 
 This represents a periodically updated operational forecast. It is not one uninterrupted recursive forecast across the entire test period.
 
-The SARIMAX benchmark, by contrast, was evaluated as a continuous forecast from a fixed origin over the test horizon. Because the update protocols differ, the model results should be interpreted as a comparison of the implemented forecasting approaches, not as a perfectly controlled comparison in which only the algorithm changes.
+The SARIMAX benchmark, by contrast, was evaluated as a continuous forecast from a fixed origin over the test horizon. Because the update protocols differ, the results should be interpreted as a comparison of the implemented forecasting approaches, rather than a perfectly controlled comparison in which only the algorithm changes.
 
 ### Citywide model performance
 
 ![Comparison chart](outputs/pred_comparison_chart.png)
 
-The recorded results are:
+Both models are evaluated on the **same 721 hourly test timestamps**.
 
 | Metric | SARIMAX | XGBoost |
 |---|---:|---:|
-| Test observations | 725 | 721 |
-| MAE (pickups/hour) | 1,251.66 | 538.74 |
-| RMSE (pickups/hour) | 1,631.66 | 762.13 |
-| R² | ~0.755 | 0.9465 |
+| Test observations | 721 | 721 |
+| MAE (pickups/hour) | 1,248.44 | 538.74 |
+| RMSE (pickups/hour) | 1,620.67 | 762.13 |
+| R² | Not reported | 0.9465 |
 
-**Evaluation note:** The SARIMAX figures are from its 725-hour test evaluation, while XGBoost was evaluated on the 721-hour weather-supported test sample. The samples are therefore not perfectly identical. In addition, the forecasting update protocols differ, so this comparison should be interpreted with these limitations in mind.
+Additional SARIMAX error statistics:
+- Mean error (bias): +540.15 pickups/hour.
+- Median absolute error: 1,010.97 pickups/hour.
+- Maximum absolute error: 5,569.14 pickups/hour.
 
-The results show that XGBoost achieved substantially lower prediction errors in the implemented experiment. Its ability to incorporate lagged demand, calendar information and weather variables provides a more flexible representation of the demand patterns observed in the dataset.
+The results show that XGBoost achieved substantially lower prediction errors in this experiment. Its ability to incorporate lagged demand, calendar information and weather variables provides a more flexible representation of the demand patterns observed in the dataset.
+
+Although both models use the same test timestamps, their forecasting update protocols differ. This should be considered when interpreting the performance difference.
 
 These figures describe the specific held-out period and forecasting protocols used in this experiment; they should not be interpreted as a guarantee of future performance.
 
